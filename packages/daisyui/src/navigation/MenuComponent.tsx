@@ -148,7 +148,7 @@ const MenuTitle = component<MenuTitleProps>(({ props, slots }) => {
  * 
  * @example
  * ```tsx
- * <Menu model={() => activeItem} size="lg" background="base-200" rounded width="56">
+ * <Menu model={() => activeItem.value} size="lg" background="base-200" rounded width="56">
  *     <Menu.Title>Navigation</Menu.Title>
  *     <Menu.Item value="home">Home</Menu.Item>
  *     <Menu.Item value="about" href="/about">About</Menu.Item>

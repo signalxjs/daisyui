@@ -43,7 +43,7 @@ const checkboxColorClasses: Record<CheckboxColor, string> = {
  * @example
  * ```tsx
  * const agreed = signal(false);
- * <Checkbox model={agreed} label="I agree to the terms" color="primary" />
+ * <Checkbox model={() => agreed.value} label="I agree to the terms" color="primary" />
  * ```
  */
 export const Checkbox = component<CheckboxProps>(({ props, emit }) => {

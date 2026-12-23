@@ -1,4 +1,4 @@
-import { component, compound, signal, type Define } from 'sigx';
+import { component, compound, isModel, signal, type Define } from 'sigx';
 import type {
     ThemeConfigData,
     ThemeColors,
@@ -56,36 +56,51 @@ const _ThemeConfigurator = component<ThemeConfiguratorProps>(({ props, slots, em
     const internal = signal<ThemeConfigData>(getInitial());
     const showCssModal = signal(false);
 
-    const getSource = (): any => props.model ?? internal;
-
-    const replaceConfig = (config: ThemeConfigData) => {
-        const source = getSource();
-        source.$set(config);
-        emit('change', cloneThemeConfig(config));
-        if (props.persistKey) {
-            saveThemeConfig(props.persistKey, config);
-        }
+    // The parent's config when `model` is a binding: undefined while it is empty.
+    // Anything else given as `model` is taken to be the config signal itself,
+    // a form the types reject but an earlier doc comment showed.
+    const getSource = (): any => {
+        const model: unknown = props.model;
+        if (isModel(model)) return model.value ?? internal;
+        return model ?? internal;
     };
 
-    const notifyChange = () => {
-        const source = getSource();
-        const snapshot = cloneThemeConfig(source as unknown as ThemeConfigData);
+    const announce = (config: ThemeConfigData) => {
+        const snapshot = cloneThemeConfig(config);
         emit('change', snapshot);
         if (props.persistKey) {
             saveThemeConfig(props.persistKey, snapshot);
         }
     };
 
-    const update = (key: string, value: any) => {
+    // Always hands over a copy, so a later edit can't reach the caller's object.
+    const replaceConfig = (config: ThemeConfigData) => {
+        const model: unknown = props.model;
+        if (isModel(model)) model.value = cloneThemeConfig(config);
+        else getSource().$set(cloneThemeConfig(config));
+        announce(config);
+    };
+
+    // A binding is written as a whole, never into: changing a field of its value
+    // in place would skip `onUpdate:modelValue` and the model's modifiers.
+    const edit = (change: (config: any) => void) => {
         const source = getSource();
-        (source as any)[key] = value;
-        notifyChange();
+        if (isModel(props.model)) {
+            const next = cloneThemeConfig(source);
+            change(next);
+            replaceConfig(next);
+        } else {
+            change(source);
+            announce(source);
+        }
+    };
+
+    const update = (key: string, value: any) => {
+        edit(config => { config[key] = value; });
     };
 
     const updateColor = (colorKey: keyof ThemeColors, value: string) => {
-        const source = getSource();
-        source.colors[colorKey] = value;
-        notifyChange();
+        edit(config => { config.colors[colorKey] = value; });
     };
 
     const handleRandom = () => {
@@ -184,7 +199,7 @@ const _ThemeConfigurator = component<ThemeConfiguratorProps>(({ props, slots, em
                             onChange={(e: Event) => {
                                 const key = (e.target as HTMLSelectElement).value;
                                 if (THEME_PRESETS[key]) {
-                                    replaceConfig(cloneThemeConfig(THEME_PRESETS[key]));
+                                    replaceConfig(THEME_PRESETS[key]);
                                 }
                             }}
                         >
@@ -1017,8 +1032,8 @@ function buildStyleVars(config: ThemeConfigData): string {
  * <ThemeConfigurator />
  *
  * // With two-way model binding
- * const config = signal(DEFAULT_THEME_CONFIG);
- * <ThemeConfigurator model={config} onChange={(c) => console.log(c)} />
+ * const state = signal({ config: cloneThemeConfig(DEFAULT_THEME_CONFIG) });
+ * <ThemeConfigurator model={() => state.config} onChange={(c) => console.log(c)} />
  *
  * // With persistence
  * <ThemeConfigurator persistKey="my-theme-config" />
