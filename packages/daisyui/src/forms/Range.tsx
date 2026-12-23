@@ -42,7 +42,7 @@ const rangeColorClasses: Record<RangeColor, string> = {
  * @example
  * ```tsx
  * const volume = signal(50);
- * <Range model={volume} min={0} max={100} step={1} color="primary" />
+ * <Range model={() => volume.value} min={0} max={100} step={1} color="primary" />
  * ```
  */
 export const Range = component<RangeProps>(({ props, emit }) => {

@@ -38,7 +38,7 @@ export type AccordionProps =
  *   { id: '1', title: 'Question 1', content: 'Answer 1' },
  *   { id: '2', title: 'Question 2', content: 'Answer 2' }
  * ];
- * <Accordion items={items} model:activeId={activeId} variant="arrow" />
+ * <Accordion items={items} model:activeId={() => activeId.value} variant="arrow" />
  * ```
  */
 const _Accordion = component<AccordionProps>(({ props, slots, emit }) => {
@@ -251,9 +251,9 @@ export type CollapseProps =
  * @example
  * ```tsx
  * const isOpen = signal(false);
- * <Collapse model={isOpen} title="Click to expand" variant="arrow">
+ * <Accordion.Collapse model={() => isOpen.value} title="Click to expand" variant="arrow">
  *   <p>Content that can be collapsed</p>
- * </Collapse>
+ * </Accordion.Collapse>
  * ```
  */
 const _Collapse = component<CollapseProps>(({ props, slots, emit }) => {
@@ -311,7 +311,7 @@ const _Collapse = component<CollapseProps>(({ props, slots, emit }) => {
  * 
  * @example Using items array:
  * ```tsx
- * <Accordion items={items} model:activeId={activeId} variant="arrow" />
+ * <Accordion items={items} model:activeId={() => activeId.value} variant="arrow" />
  * ```
  * 
  * @example Using compound pattern:

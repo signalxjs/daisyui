@@ -40,7 +40,7 @@ const toggleColorClasses: Record<ToggleColor, string> = {
  * @example
  * ```tsx
  * const enabled = signal(false);
- * <Toggle model={enabled} label="Enable notifications" color="primary" />
+ * <Toggle model={() => enabled.value} label="Enable notifications" color="primary" />
  * ```
  */
 export const Toggle = component<ToggleProps>(({ props, emit }) => {

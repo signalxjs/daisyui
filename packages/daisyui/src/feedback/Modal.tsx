@@ -29,7 +29,7 @@ export type ModalProps =
  *
  * @example
  * ```tsx
- * <Modal model={isOpen}>
+ * <Modal model={() => isOpen.value}>
  *   <Modal.Header>Modal Title</Modal.Header>
  *   <Modal.Body>Modal content goes here</Modal.Body>
  *   <Modal.Actions>
