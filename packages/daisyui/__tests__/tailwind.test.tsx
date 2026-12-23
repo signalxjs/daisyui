@@ -6,11 +6,20 @@ import { dirname, join, resolve } from 'node:path';
 import { compile } from '@tailwindcss/node';
 import { Scanner } from '@tailwindcss/oxide';
 import { render } from 'sigx';
+import * as library from '../src';
 import {
-    Avatar, Chat, Checkbox, Col, Flex, Hero, Input, Mask, Menu, Mockup, RadialProgress, Radio, Range, Row, Select, Text, Textarea, Toggle,
-    type AvatarProps, type ChatBubbleColor, type CheckboxColor, type CodeLine, type InputColor, type InputSize,
-    type MaskShape, type MenuSize, type RadialProgressColor, type RadioColor, type RadioSize, type RangeColor,
-    type RangeSize, type ToggleColor, type ToggleSize
+    Accordion, Alert, Artboard, Avatar, Badge, Breadcrumbs, Button, ButtonGroup, Card, Carousel, Chat, Checkbox, Col,
+    ColorPicker, Container, Countdown, DEFAULT_THEME_CONFIG, Diff, Divider, Drawer, Dropdown, Fieldset, FileInput, Flex,
+    Footer, FormField, Heading, Hero, Icon, Indicator, Input, Join, Kbd, Label, Link, Loading, Mask, Menu, Mockup, Modal,
+    Navbar, Pagination, Progress, RadialProgress, Radio, Range, Rating, Row, Select, Skeleton, Stack, Stats, Status,
+    Steps, Swap, Table, Tabs, Text, Textarea, ThemeConfigurator, ThemeProvider, ThemeSelector, ThemeToggle, Timeline,
+    Toast, Toggle, Tooltip,
+    type AccordionVariant, type AlertLayout, type AlertStyle, type AlertVariant, type ArtboardSize, type AvatarGroupProps,
+    type AvatarProps, type AvatarShape, type BadgeStyle, type BadgeVariant, type ButtonVariant, type CardVariant,
+    type CheckboxColor, type CodeLine, type ContainerSize, type DropdownPosition, type FlexAlign, type FlexJustify,
+    type FlexProps, type IconSize, type InputVariant, type LoadingType, type MaskShape, type ModalAlign, type ModalPosition,
+    type RatingMask, type RemovedMaskShape, type StackDirection, type TabsPosition, type TabsVariant, type TextAlign,
+    type TextColor, type TextSize, type TextWeight, type ToastPosition, type TooltipPosition
 } from '../src';
 import {
     resolveBackground, resolveBoxStyle, resolveGap, resolveRadius, resolveSize, resolveSpacing,
@@ -35,7 +44,7 @@ beforeAll(async () => {
             cwd: packageDir,
             stdio: ['ignore', 'ignore', 'inherit'],
         });
-        const compiler = await compile(`@import 'tailwindcss' source(none); @plugin 'daisyui';`, {
+        const compiler = await compile(`@import 'tailwindcss' source(none); @plugin 'daisyui' { logs: false; }`, {
             base: packageDir,
             onDependency() {},
         });
@@ -49,7 +58,8 @@ beforeAll(async () => {
 /** The classes that have no rule in the app's CSS */
 function withoutRule(classes: Iterable<string>): string[] {
     return [...new Set(classes)].filter(name => {
-        const selector = '.' + name.replace(/[^\w-]/g, '\\$&');
+        // As CSS writes it: `2xl:p-1` is `.\32 xl\:p-1`
+        const selector = '.' + name.replace(/[^\w-]/g, '\\$&').replace(/^\d/, '\\3$& ');
         const rule = new RegExp(selector.replace(/[\\.[\]/()%]/g, '\\$&') + '(?![\\w\\\\-])');
         return !rule.test(css);
     });
@@ -61,8 +71,9 @@ const all = <T extends string>(values: Record<T, true>) => Object.keys(values) a
 /** Every class in the markup of `jsx` */
 function classesOf(jsx: unknown): string[] {
     const container = document.createElement('div');
+    document.body.replaceChildren(container); // Modal renders into the body, not into the container
     render(jsx as Parameters<typeof render>[0], container);
-    return [...container.querySelectorAll('[class]')].flatMap(el => [...el.classList]);
+    return [...document.body.querySelectorAll('[class]')].flatMap(el => [...el.classList]);
 }
 
 const prefixes = all<SizePrefix>({ 'w': true, 'h': true, 'min-w': true, 'min-h': true, 'max-w': true, 'max-h': true });
@@ -109,72 +120,267 @@ describe('every class a prop gives has CSS in the app', () => {
         expect(withoutRule(radii.map(value => resolveRadius(value)!))).toEqual([]);
         expect(withoutRule(backgrounds.flatMap(resolveBackground))).toEqual([]);
     });
-
-    it('colours', () => {
-        // A union, so a colour that one of these components lacks is a type error
-        const colors = all<
-            | RadialProgressColor | NonNullable<AvatarProps['ringColor']>
-            | InputColor | RadioColor | ToggleColor | RangeColor | CheckboxColor | ChatBubbleColor
-        >({
-            primary: true, secondary: true, accent: true, neutral: true, info: true, success: true, warning: true, error: true,
-        });
-        const codeColors = all<NonNullable<CodeLine['color']>>({
-            primary: true, secondary: true, accent: true, info: true, success: true, warning: true, error: true,
-        });
-        const classes = [
-            ...colors.flatMap(color => classesOf(<>
-                <RadialProgress value={1} color={color} />
-                <Avatar placeholder="A" ring ringColor={color} />
-                <Chat.Image placeholder="A" bgColor={color} />
-                <Chat.Bubble color={color} />
-                <Checkbox color={color} />
-                <Input color={color} />
-                <Select color={color} />
-                <Textarea color={color} />
-                <Radio.Standalone name="r" color={color} value="a" />
-                <Toggle color={color} />
-                <Range color={color} />
-            </>)),
-            ...codeColors.flatMap(color => classesOf(<Mockup.Code lines={[{ text: 'a', color }]} />)),
-        ];
-        expect(classes).toEqual(expect.arrayContaining([
-            'text-neutral', 'ring-info', 'bg-error', 'text-warning', 'chat-bubble-neutral', 'input-neutral',
-            'select-neutral', 'textarea-neutral', 'radio-neutral', 'toggle-neutral', 'range-neutral',
-        ]));
-        expect(withoutRule(classes)).toEqual([]);
-    });
-
-    it('sizes of form fields and menus', () => {
-        const sizes = all<InputSize | RadioSize | ToggleSize | RangeSize | MenuSize>({
-            xs: true, sm: true, md: true, lg: true, xl: true,
-        });
-        const classes = sizes.flatMap(size => classesOf(<>
-            <Input size={size} />
-            <Select size={size} />
-            <Textarea size={size} />
-            <Radio.Standalone name="r" size={size} value="a" />
-            <Toggle size={size} />
-            <Range size={size} />
-            <Menu size={size} />
-        </>));
-        expect(classes).toEqual(expect.arrayContaining([
-            'input-xl', 'select-xl', 'textarea-xl', 'radio-xl', 'toggle-xl', 'range-xl', 'menu-xl',
-        ]));
-        expect(withoutRule(classes)).toEqual([]);
-    });
-
-    it('mask shapes', () => {
-        const shapes = all<Exclude<MaskShape, GoneFromDaisyUI5>>({
-            'squircle': true, 'heart': true, 'hexagon': true, 'hexagon-2': true, 'decagon': true, 'pentagon': true,
-            'diamond': true, 'circle': true, 'star': true, 'star-2': true,
-            'triangle': true, 'triangle-2': true, 'triangle-3': true, 'triangle-4': true,
-        });
-        expect(withoutRule(shapes.flatMap(shape => classesOf(<Mask shape={shape} />)))).toEqual([]);
-    });
 });
 
-/** Shapes daisyUI 4 had. The type still allows them, but daisyUI 5 has no class for them. */
-type GoneFromDaisyUI5 = 'square' | 'parallelogram' | 'parallelogram-2' | 'parallelogram-3' | 'parallelogram-4';
+/** Every colour; a component that lacks one is a type error where it is used below. */
+const colors = all<CheckboxColor>({
+    primary: true, secondary: true, accent: true, neutral: true, info: true, success: true, warning: true, error: true,
+});
+const colorsButNeutral = all<NonNullable<CodeLine['color']>>({
+    primary: true, secondary: true, accent: true, info: true, success: true, warning: true, error: true,
+});
+const sizes = all<NonNullable<AvatarProps['size']>>({ xs: true, sm: true, md: true, lg: true, xl: true });
+
+/** Classes that have no rule on purpose */
+const exceptions: Record<string, string> = {
+    'theme-configurator': 'a hook for the app',
+    'artboard': 'removed in daisyUI 5, Artboard is deprecated',
+    'artboard-demo': 'removed in daisyUI 5, Artboard is deprecated',
+    'horizontal': 'removed in daisyUI 5, Artboard is deprecated',
+    ...Object.fromEntries(['1', '2', '3', '4', '5', '6'].map(n => [`phone-${n}`, 'removed in daisyUI 5, Artboard is deprecated'])),
+    ...Object.fromEntries(all<RemovedMaskShape>({
+        'square': true, 'parallelogram': true, 'parallelogram-2': true, 'parallelogram-3': true, 'parallelogram-4': true,
+    }).map(shape => [`mask-${shape}`, 'removed in daisyUI 5, the shape is deprecated'])),
+};
+
+type Component = {
+    [K in keyof typeof library]: K extends Capitalize<K> ? (K extends Uppercase<K> ? never : K) : never
+}[keyof typeof library];
+
+/**
+ * Every component the package exports, in every form its props can give it. A
+ * new export without an entry is a type error, and so is a new value in one of
+ * the unions passed to `all`.
+ */
+const gallery: Record<Exclude<Component, PartOfAnother>, () => unknown[]> = {
+    ThemeProvider: () => [<ThemeProvider>a</ThemeProvider>],
+    ThemeSelector: () => [<ThemeSelector />],
+    ThemeToggle: () => [<ThemeToggle />],
+    ThemeConfigurator: () => [<ThemeConfigurator />, <ThemeConfigurator><b>a</b></ThemeConfigurator>],
+    ColorPicker: () => [<ColorPicker label="a" value={DEFAULT_THEME_CONFIG.colors.primary} />],
+
+    Icon: () => all<IconSize>({ 'xs': true, 'sm': true, 'md': true, 'lg': true, 'xl': true, '2xl': true })
+        .map(size => <Icon icon="flex" size={size} />),
+
+    Button: () => [
+        ...all<ButtonVariant>({
+            primary: true, secondary: true, accent: true, info: true, success: true, warning: true, error: true,
+            ghost: true, link: true, neutral: true,
+        }).map(variant => <Button variant={variant} />),
+        ...sizes.map(size => <Button size={size} />),
+        <Button outline wide loading active />, <Button soft block circle />, <Button dash square disabled />,
+    ],
+    ButtonGroup: () => [<ButtonGroup vertical />, <ButtonGroup horizontal />],
+
+    Input: () => [...colors.map(c => <Input color={c} />), ...sizes.map(s => <Input size={s} />), ...inputVariants.map(v => <Input variant={v} />)],
+    Select: () => [
+        ...colors.map(c => <Select color={c} />), ...sizes.map(s => <Select size={s} />),
+        ...inputVariants.map(v => <Select variant={v} options={[{ value: 'a', label: 'a' }]} />),
+    ],
+    Textarea: () => [...colors.map(c => <Textarea color={c} />), ...sizes.map(s => <Textarea size={s} />), ...inputVariants.map(v => <Textarea variant={v} />)],
+    Checkbox: () => [...colors.map(c => <Checkbox color={c} label="a" />), ...sizes.map(s => <Checkbox size={s} />)],
+    Toggle: () => [...colors.map(c => <Toggle color={c} label="a" />), ...sizes.map(s => <Toggle size={s} />)],
+    Range: () => [...colors.map(c => <Range color={c} />), ...sizes.map(s => <Range size={s} />)],
+    Radio: () => [
+        ...colors.map(c => <Radio.Standalone name="a" value="a" label="a" color={c} />),
+        ...sizes.map(s => <Radio.Standalone name="a" value="a" size={s} />),
+        <Radio name="a"><Radio.Item value="a" label="a" /></Radio>,
+    ],
+    FormField: () => [<FormField label="a"><Input /></FormField>],
+    Fieldset: () => [<Fieldset><Fieldset.Legend>a</Fieldset.Legend></Fieldset>],
+    Label: () => [<Label>a</Label>],
+
+    Container: () => all<ContainerSize>({ sm: true, md: true, lg: true, xl: true, '2xl': true, full: true })
+        .map(size => <Container size={size} />),
+    Card: () => [
+        ...all<CardVariant>({ 'normal': true, 'compact': true, 'side': true, 'bordered': true, 'image-full': true })
+            .map(variant => <Card variant={variant} />),
+        ...([true, 'sm', 'md', 'lg', 'xl'] as const).map(shadow => <Card shadow={shadow} />),
+        <Card bordered glass imageFull>
+            <Card.Image src="a" />
+            <Card.Body center><Card.Title>a</Card.Title><Card.Actions /></Card.Body>
+            <Card.Body><Card.Actions justify="start" /><Card.Actions justify="center" /><Card.Actions justify="end" /></Card.Body>
+        </Card>,
+    ],
+    Stack: () => all<StackDirection>({ top: true, bottom: true, start: true, end: true }).map(d => <Stack direction={d} />),
+    Flex: () => [
+        ...all<NonNullable<FlexProps['direction']>>({ 'row': true, 'col': true, 'row-reverse': true, 'col-reverse': true })
+            .map(direction => <Flex direction={direction} />),
+        ...all<FlexAlign>({ start: true, center: true, end: true, stretch: true, baseline: true }).map(a => <Flex align={a} />),
+        ...all<FlexJustify>({ start: true, center: true, end: true, between: true, around: true, evenly: true })
+            .map(justify => <Flex justify={justify} />),
+        <Flex wrap inline grow shrink />,
+    ],
+    Row: () => [<Row />, <Row reverse />],
+    Col: () => [<Col />, <Col reverse />],
+    Divider: () => [<Divider />, <Divider vertical>a</Divider>],
+    Hero: () => [<Hero overlay bgImage="a"><Hero.Content>a</Hero.Content></Hero>],
+    Footer: () => [<Footer />, <Footer center />],
+    Join: () => [<Join vertical><Join.Item /></Join>, <Join horizontal />],
+    Link: () => [...colors.map(color => <Link color={color} href="a">a</Link>), <Link href="a" hover>a</Link>],
+    Chat: () => [
+        ...colors.map(color => <Chat.Bubble color={color} />), ...colors.map(c => <Chat.Image placeholder="a" bgColor={c} />),
+        <Chat start><Chat.Image src="a" /><Chat.Header name="a" time="b" /><Chat.Footer /></Chat>, <Chat end />,
+    ],
+    Artboard: () => all<ArtboardSize>({ 1: true, 2: true, 3: true, 4: true, 5: true, 6: true })
+        .map(size => <Artboard size={size} horizontal />),
+    Mockup: () => [
+        <Mockup.Browser />, <Mockup.Phone />, <Mockup.Window />,
+        <Mockup.Code lines={[{ text: 'a' }, ...colorsButNeutral.map(color => ({ text: 'a', color }))]} />,
+    ],
+    Carousel: () => [
+        ...(['start', 'center', 'end'] as const).map(snap => <Carousel snap={snap} items={[{ id: 'a', content: () => 'a' }]} />),
+        <Carousel center vertical fullWidth items={[{ id: 'a', content: () => 'a' }]}><Carousel.Item fullWidth /></Carousel>,
+    ],
+    Mask: () => all<MaskShape>({
+        'squircle': true, 'heart': true, 'hexagon': true, 'hexagon-2': true, 'decagon': true, 'pentagon': true,
+        'diamond': true, 'circle': true, 'star': true, 'star-2': true,
+        'triangle': true, 'triangle-2': true, 'triangle-3': true, 'triangle-4': true,
+        'square': true, 'parallelogram': true, 'parallelogram-2': true, 'parallelogram-3': true, 'parallelogram-4': true,
+    }).map(shape => <Mask shape={shape} />),
+
+    Modal: () => [
+        ...all<ModalPosition>({ top: true, middle: true, bottom: true }).map(position => <Modal position={position} />),
+        ...all<ModalAlign>({ start: true, end: true }).map(align => <Modal align={align} />),
+        <Modal><Modal.Header>a</Modal.Header><Modal.Body>a</Modal.Body><Modal.Actions>a</Modal.Actions></Modal>,
+    ],
+    Badge: () => [
+        ...all<BadgeVariant>({
+            primary: true, secondary: true, accent: true, info: true, success: true, warning: true, error: true,
+            ghost: true, neutral: true,
+        }).map(variant => <Badge variant={variant} outline />),
+        ...all<BadgeStyle>({ outline: true, soft: true, dash: true, ghost: true }).map(s => <Badge badgeStyle={s} />),
+        ...sizes.map(size => <Badge size={size} />),
+    ],
+    Loading: () => [
+        ...all<LoadingType>({ spinner: true, dots: true, ring: true, ball: true, bars: true, infinity: true }).map(l => <Loading type={l} />),
+        ...sizes.map(size => <Loading size={size} />), ...colors.map(color => <Loading color={color} />),
+    ],
+    Alert: () => [
+        ...all<AlertVariant>({ info: true, success: true, warning: true, error: true }).map(variant => <Alert variant={variant} />),
+        ...all<AlertStyle>({ outline: true, dash: true, soft: true }).map(s => <Alert alertStyle={s} />),
+        ...all<AlertLayout>({ vertical: true, horizontal: true }).map(layout => <Alert layout={layout} />),
+    ],
+    Progress: () => colors.map(color => <Progress color={color} />),
+    Tooltip: () => [
+        ...all<TooltipPosition>({ top: true, bottom: true, left: true, right: true }).map(position => <Tooltip position={position} />),
+        ...colors.map(color => <Tooltip color={color} open><Tooltip.Content>a</Tooltip.Content></Tooltip>),
+    ],
+    Accordion: () => all<AccordionVariant>({ arrow: true, plus: true, none: true }).flatMap(variant => [
+        ...(['radio', 'details'] as const).flatMap(type => [true, false].map(join =>
+            <Accordion variant={variant} type={type} join={join} items={[{ id: 'a', title: 'a', content: 'a' }]} />)),
+        <Accordion.Collapse title="a" variant={variant} forceOpen />, <Accordion.Collapse title="a" variant={variant} forceClose />,
+        <Accordion><Accordion.Item title="a" variant={variant} forceOpen /><Accordion.Item title="b" type="details" forceClose /></Accordion>,
+    ]),
+    FileInput: () => [...colors.map(c => <FileInput color={c} />), ...sizes.map(s => <FileInput size={s} ghost />)],
+    Rating: () => [
+        ...all<RatingMask>({
+            'star': true, 'star-2': true, 'heart': true, 'circle': true, 'diamond': true, 'hexagon': true, 'decagon': true, 'triangle': true,
+        }).map(mask => <Rating mask={mask} half />),
+        ...sizes.map(size => <Rating size={size} readOnly />), ...colorsButNeutral.map(color => <Rating color={color} />),
+    ],
+    Skeleton: () => [<Skeleton />, <Skeleton text />],
+    Steps: () => [
+        <Steps vertical items={colors.map(color => ({ id: color, label: color, color }))} />,
+        <Steps horizontal>{colors.map(color => <Steps.Step color={color}>a</Steps.Step>)}</Steps>,
+    ],
+    Timeline: () => [
+        <Timeline vertical snap compact>
+            <Timeline.Item><Timeline.Start boxed /><Timeline.Middle /><Timeline.End boxed />{colors.map(c => <Timeline.Hr color={c} />)}</Timeline.Item>
+        </Timeline>,
+        <Timeline horizontal />,
+    ],
+    Toast: () => all<ToastPosition>({
+        'top-start': true, 'top-center': true, 'top-end': true, 'middle-start': true, 'middle-center': true, 'middle-end': true,
+        'bottom-start': true, 'bottom-center': true, 'bottom-end': true,
+    }).map(position => <Toast position={position} />),
+    Kbd: () => sizes.map(size => <Kbd size={size} />),
+    RadialProgress: () => colors.map(color => <RadialProgress value={1} color={color} />),
+    Countdown: () => [<Countdown value={1} />, <Countdown value={1} digits={2} />, <Countdown value={1} digits={3} />],
+    Diff: () => [<Diff><Diff.Item1 /><Diff.Item2 /><Diff.Resizer /></Diff>],
+    Swap: () => [<Swap rotate active><Swap.On /><Swap.Off /><Swap.Indeterminate /></Swap>, <Swap flip />],
+    Indicator: () => (['start', 'center', 'end'] as const).flatMap(horizontal => (['top', 'middle', 'bottom'] as const)
+        .map(vertical => <Indicator><Indicator.Item horizontal={horizontal} vertical={vertical} /></Indicator>)),
+    Status: () => [...colors.map(color => <Status color={color} />), ...sizes.map(size => <Status size={size} />)],
+
+    Tabs: () => [
+        ...all<TabsVariant>({ border: true, lift: true, box: true }).map(variant => <Tabs variant={variant} activeTab="a" tabs={tabs} />),
+        ...all<TabsPosition>({ top: true, bottom: true }).map(position => <Tabs position={position} activeTab="a" tabs={tabs} />),
+        ...sizes.map(size => <Tabs size={size} activeTab="b" tabs={tabs.map(({ id, label }) => ({ id, label }))} />),
+    ],
+    Menu: () => [
+        ...sizes.map(size => <Menu size={size} />),
+        <Menu horizontal><Menu.Title>a</Menu.Title><Menu.Item value="a" active>a</Menu.Item><Menu.Item disabled>a</Menu.Item><Menu.Item submenu>a</Menu.Item></Menu>,
+    ],
+    Dropdown: () => all<DropdownPosition>({ end: true, top: true, bottom: true, left: true, right: true })
+        .map(position => <Dropdown position={position} hover />),
+    Drawer: () => [<Drawer side="left" />, <Drawer side="right" responsive />],
+    Breadcrumbs: () => [<Breadcrumbs items={[{ id: 'a', label: 'a', href: 'a' }, { id: 'b', label: 'b' }]} />],
+    Navbar: () => [<Navbar slots={{ start: () => 'a', center: () => 'a', end: () => 'a' }} />],
+    Pagination: () => [<Pagination currentPage={2} totalPages={3} />],
+
+    Table: () => [
+        ...sizes.map(size => <Table size={size} />),
+        <Table zebra pinRows pinCols>
+            <Table.Head><Table.Row><Table.Th>a</Table.Th></Table.Row></Table.Head>
+            <Table.Body><Table.Row hover><Table.Td>a</Table.Td></Table.Row><Table.Row active /></Table.Body>
+            <Table.Foot />
+        </Table>,
+    ],
+    Avatar: () => [
+        ...sizes.map(size => <Avatar src="a" size={size} />),
+        ...all<AvatarShape>({ circle: true, rounded: true, square: true, squircle: true, hexagon: true, heart: true })
+            .map(shape => <Avatar placeholder="a" shape={shape} />),
+        ...colors.map(color => <Avatar placeholder="a" ring ringColor={color} />),
+        <Avatar src="a" online />, <Avatar src="a" offline />,
+        ...([0, 1, 2, 3, 4, 5, 6, 8, 10] satisfies AvatarGroupProps['spacing'][]).map(spacing => <Avatar.Group spacing={spacing} />),
+    ],
+    Stats: () => [
+        <Stats vertical shadow>
+            <Stats.Item><Stats.Title /><Stats.Value /><Stats.Desc /><Stats.Figure /><Stats.Actions /></Stats.Item>
+        </Stats>,
+        <Stats horizontal />,
+    ],
+
+    Text: () => [
+        ...textSizes.map(size => <Text size={size} />), ...textColors.map(color => <Text color={color} />),
+        ...all<TextWeight>({ thin: true, light: true, normal: true, medium: true, semibold: true, bold: true, extrabold: true })
+            .map(weight => <Text weight={weight} />),
+        ...all<TextAlign>({ left: true, center: true, right: true, justify: true }).map(align => <Text align={align} />),
+        ...[true, 1, 2, 3, 4, 5, 6].map(truncate => <Text truncate={truncate} />),
+        <Text italic underline uppercase nowrap />, <Text lineThrough lowercase />, <Text capitalize />,
+    ],
+    Heading: () => ([1, 2, 3, 4, 5, 6] as const).map(level => <Heading level={level}>a</Heading>),
+};
+
+/** Exports that are also reached through their component, as `Chat.Bubble` */
+type PartOfAnother =
+    | 'HeroContent' | 'JoinItem' | 'CarouselItem' | `Chat${string}` & Exclude<Component, 'Chat'>
+    | `Mockup${string}` & Exclude<Component, 'Mockup'>;
+
+const inputVariants = all<InputVariant>({ bordered: true, ghost: true });
+const tabs = [{ id: 'a', label: 'a', content: 'a' }, { id: 'b', label: 'b', content: 'b', disabled: true }];
+const textSizes = all<TextSize>({
+    'xs': true, 'sm': true, 'base': true, 'lg': true, 'xl': true, '2xl': true, '3xl': true, '4xl': true, '5xl': true,
+});
+const textColors = all<TextColor>({
+    'base': true, 'muted': true, 'faint': true,
+    'primary': true, 'secondary': true, 'accent': true, 'neutral': true, 'info': true, 'success': true, 'warning': true, 'error': true,
+    'primary-content': true, 'secondary-content': true, 'accent-content': true, 'neutral-content': true,
+    'info-content': true, 'success-content': true, 'warning-content': true, 'error-content': true,
+});
+
+describe('every class a component renders has CSS in the app', () => {
+    it.each(Object.entries(gallery))('%s', (_name, forms) => {
+        const classes = forms().flatMap(classesOf);
+        expect(withoutRule(classes).filter(name => !(name in exceptions))).toEqual([]);
+    });
+
+    it('needs every exception', () => {
+        const without = withoutRule(Object.values(gallery).flatMap(forms => forms().flatMap(classesOf)));
+        expect(without.sort()).toEqual(Object.keys(exceptions).sort());
+    });
+});
 
 describe('box props', () => {
     it('gives the classes of each side, the specific one last', () => {

@@ -60,7 +60,7 @@ export const Toggle = component<ToggleProps>(({ props, emit }) => {
                     model={props.model}
                     onChange={(e: Event) => emit("change", (e.target as HTMLInputElement).checked)}
                 />
-                {props.label && <span class="label-text">{props.label}</span>}
+                {props.label && <span>{props.label}</span>}
             </label>
         );
     };

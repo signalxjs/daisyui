@@ -141,7 +141,7 @@ const RadioItem = component<RadioItemProps>(({ props }) => {
                     disabled={isDisabled}
                     onChange={handleChange}
                 />
-                {props.label && <span class="label-text">{props.label}</span>}
+                {props.label && <span>{props.label}</span>}
             </label>
         );
     };
@@ -186,7 +186,7 @@ const StandaloneRadio = component<StandaloneRadioProps>(({ props, emit }) => {
                     disabled={props.disabled}
                     onChange={handleChange}
                 />
-                {props.label && <span class="label-text">{props.label}</span>}
+                {props.label && <span>{props.label}</span>}
             </label>
         );
     };

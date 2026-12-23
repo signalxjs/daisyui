@@ -4,8 +4,10 @@ import { component, type Define } from 'sigx';
 // Mockup Types
 // ============================================
 
+/** @deprecated daisyUI 5 has no artboard sizes. See `Artboard`. */
 export type ArtboardSize = '1' | '2' | '3' | '4' | '5' | '6';
 
+/** @deprecated See `Artboard`. */
 export type ArtboardProps = 
     & Define.Prop<'size', ArtboardSize, false>
     & Define.Prop<'horizontal', boolean, false>
@@ -61,7 +63,10 @@ const codeLineColorClasses: Record<NonNullable<CodeLine['color']>, string> = {
 
 /**
  * Artboard component for phone mockup sizing.
- * Provides standardized phone screen sizes for demos.
+ *
+ * @deprecated daisyUI 5 removed the artboard classes, so this is an unstyled
+ * `div`. Use `Mockup.Phone` for a phone frame, or a box with the size you want:
+ * `<Col width="320px" height="568px">`.
  * 
  * @example
  * ```tsx
@@ -158,11 +163,9 @@ const MockupPhone = component<MockupPhoneProps>(({ props, slots }) => {
 
     return () => (
         <div class={getClasses()}>
-            <div class="camera"></div>
-            <div class="display">
-                <div class="artboard artboard-demo phone-1">
-                    {slots.default?.()}
-                </div>
+            <div class="mockup-phone-camera"></div>
+            <div class="mockup-phone-display">
+                {slots.default?.()}
             </div>
         </div>
     );

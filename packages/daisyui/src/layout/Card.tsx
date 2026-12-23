@@ -39,7 +39,7 @@ const _Card = component<CardProps>(({ props, slots }) => {
         if (!props.background) classes.push(props.bgColor ?? 'bg-base-100');
 
         // Shadow
-        if (props.shadow === true || props.shadow === undefined) {
+        if (props.shadow === true || props.shadow === undefined || props.shadow === 'xl') {
             classes.push('shadow-xl');
         } else if (props.shadow === 'sm') {
             classes.push('shadow-sm');
@@ -50,11 +50,11 @@ const _Card = component<CardProps>(({ props, slots }) => {
         }
 
         // Variants
-        if (props.variant === 'compact') classes.push('card-compact');
+        if (props.variant === 'compact') classes.push('card-sm');
         if (props.variant === 'side') classes.push('card-side');
-        if (props.bordered) classes.push('card-bordered');
+        if (props.bordered || props.variant === 'bordered') classes.push('card-border');
         if (props.glass) classes.push('glass');
-        if (props.imageFull) classes.push('image-full');
+        if (props.imageFull || props.variant === 'image-full') classes.push('image-full');
 
         const box = resolveBoxStyle(props);
         if (box.className) classes.push(box.className);

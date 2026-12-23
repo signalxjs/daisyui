@@ -5,6 +5,10 @@ import { component, type Define } from 'sigx';
 // ============================================
 
 export type InputSize = "xs" | "sm" | "md" | "lg" | "xl";
+/**
+ * `ghost` has no border until it has focus. A border is the default in daisyUI 5,
+ * so `bordered` changes nothing; it is accepted for code written for daisyUI 4.
+ */
 export type InputVariant = "bordered" | "ghost";
 export type InputColor = "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
@@ -60,7 +64,7 @@ const inputColorClasses: Record<InputColor, string> = {
  * @example
  * ```tsx
  * const form = signal({ name: "" });
- * <Input model={() => form.name} placeholder="Enter your name" variant="bordered" />
+ * <Input model={() => form.name} placeholder="Enter your name" />
  * ```
  */
 export const Input = component<InputProps>(({ props, emit }) => {
@@ -75,7 +79,6 @@ export const Input = component<InputProps>(({ props, emit }) => {
             if (sizeClass) classes.push(sizeClass);
         }
 
-        if (props.variant === "bordered") classes.push("input-bordered");
         if (props.variant === "ghost") classes.push("input-ghost");
 
         if (props.color) classes.push(inputColorClasses[props.color]);

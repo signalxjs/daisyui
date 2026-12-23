@@ -284,8 +284,8 @@ const tooltipPositionClasses: Record<TooltipPosition, string> = {
     right: 'tooltip-right'
 };
 
-const tooltipColorClasses: Record<TooltipColor, string> = {
-    neutral: 'tooltip-neutral',
+// `neutral` is the default colour; daisyUI has no class for it
+const tooltipColorClasses: Record<Exclude<TooltipColor, 'neutral'>, string> = {
     primary: 'tooltip-primary',
     secondary: 'tooltip-secondary',
     accent: 'tooltip-accent',
@@ -312,7 +312,7 @@ export const Tooltip = Object.assign(
             const classes = ['tooltip'];
 
             if (props.position) classes.push(tooltipPositionClasses[props.position]);
-            if (props.color) classes.push(tooltipColorClasses[props.color]);
+            if (props.color && props.color !== 'neutral') classes.push(tooltipColorClasses[props.color]);
             if (props.open) classes.push('tooltip-open');
             if (props.class) classes.push(props.class);
 
