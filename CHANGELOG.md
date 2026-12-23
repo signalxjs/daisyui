@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The package is now built with TypeScript 7. Its declaration files write the recursive `children` slot type one level deep instead of eleven, so TypeScript no longer checks the element type inside a `children` array. No runtime source changed.
+
 ## [0.13.0] - 2026-09-18
 
 ### Changed

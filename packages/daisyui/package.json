@@ -48,13 +48,13 @@
     ],
     "sideEffects": true,
     "scripts": {
-        "build": "vite build && tsgo --emitDeclarationOnly",
-        "build:types": "tsgo --emitDeclarationOnly",
+        "build": "vite build && tsc --emitDeclarationOnly",
+        "build:types": "tsc --emitDeclarationOnly",
         "dev": "vite build --watch",
-        "test": "tsgo --noEmit -p tsconfig.test.json && vitest run",
+        "test": "tsc --noEmit -p tsconfig.test.json && vitest run",
         "test:watch": "vitest",
-        "test:types": "tsgo --noEmit -p tsconfig.test.json",
-        "typecheck": "tsgo --noEmit -p tsconfig.test.json"
+        "test:types": "tsc --noEmit -p tsconfig.test.json",
+        "typecheck": "tsc --noEmit -p tsconfig.test.json"
     },
     "keywords": [
         "SignalX",
@@ -88,11 +88,11 @@
         "@sigx/runtime-core": "catalog:",
         "@sigx/runtime-dom": "catalog:",
         "@sigx/vite": "catalog:",
-        "happy-dom": "^20.0.11",
+        "happy-dom": "^21.0.4",
         "sigx": "catalog:",
-        "typescript": "^6.0.3",
-        "vite": "^8.0.3",
-        "vitest": "^4.1.1"
+        "typescript": "^7.0.2",
+        "vite": "^8.4.5",
+        "vitest": "^4.1.12"
     },
     "publishConfig": {
         "access": "public"
