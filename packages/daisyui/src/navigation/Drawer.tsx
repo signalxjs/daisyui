@@ -28,7 +28,7 @@ export type DrawerProps =
  * ```tsx
  * const open = signal(false);
  * <Drawer 
- *   model={open} 
+ *   model={() => open.value} 
  *   slots={{
  *     side: () => <Menu items={navItems} />
  *   }}

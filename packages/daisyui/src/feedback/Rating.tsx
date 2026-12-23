@@ -61,20 +61,20 @@ const ratingColorClasses: Record<RatingColor, string> = {
  * const rating = signal(3);
  * 
  * // Basic rating with model binding
- * <Rating model={rating} max={5} mask="star" color="warning" />
+ * <Rating model={() => rating.value} max={5} mask="star" color="warning" />
  * 
  * // Read-only rating
- * <Rating model={rating} readOnly />
+ * <Rating model={() => rating.value} readOnly />
  * 
  * // Half-star rating
- * <Rating model={rating} half max={5} color="primary" />
+ * <Rating model={() => rating.value} half max={5} color="primary" />
  * 
  * // Heart-shaped rating
- * <Rating model={rating} mask="heart" color="error" />
+ * <Rating model={() => rating.value} mask="heart" color="error" />
  * 
  * // With change event
  * <Rating 
- *   model={rating} 
+ *   model={() => rating.value} 
  *   onChange={(value) => console.log('New rating:', value)} 
  * />
  * ```

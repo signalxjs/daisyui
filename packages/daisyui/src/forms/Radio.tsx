@@ -61,7 +61,7 @@ export type RadioGroupProps =
  * @example
  * ```tsx
  * const color = signal("red");
- * <Radio model={color} name="color">
+ * <Radio model={() => color.value} name="color">
  *   <Radio.Item value="red" label="Red" />
  *   <Radio.Item value="blue" label="Blue" />
  *   <Radio.Item value="green" label="Green" />
@@ -200,7 +200,7 @@ const StandaloneRadio = component<StandaloneRadioProps>(({ props, emit }) => {
  * @example Using compound pattern (recommended):
  * ```tsx
  * const color = signal("red");
- * <Radio model={color} name="color">
+ * <Radio model={() => color.value} name="color">
  *   <Radio.Item value="red" label="Red" />
  *   <Radio.Item value="blue" label="Blue" />
  * </Radio>
