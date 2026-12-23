@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- **`Range` writes a number to its `model`.** The model is typed `number`, but dragging wrote a string (`"70"`); only the `change` event gave a number. `onUpdate:modelValue` and the caller's `modelModifiers`, which `Range` ignored, now apply too. Code that converts the value itself with `Number(...)` keeps working. Code that calls a string method on it breaks.
 - **`ThemeConfigurator` works with `model`.** `model={() => state.config}` crashed on the first render (`Cannot read properties of undefined (reading 'base100')`), and so did `model={[state, 'config']}`. Both now bind: every edit in the configurator is written to the model as a whole new config, and a change from outside shows. While the bound value is `undefined`, the component shows its own config, and the first edit fills the model. Passing the config signal itself (`model={config}`) keeps working as before, but it was never a typed form: use `() => state.config`.
 - The `model` examples in the doc comments bind and typecheck. They passed the signal itself (`model={rating}`); the form is `model={() => rating.value}`. The `Collapse` example now uses its real name, `Accordion.Collapse`.
 
