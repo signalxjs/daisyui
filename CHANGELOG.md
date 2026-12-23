@@ -6,9 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-23
+
 ### Changed
 
-- The package is now built with TypeScript 7. Its declaration files write the recursive `children` slot type one level deep instead of eleven, so TypeScript no longer checks the element type inside a `children` array. No runtime source changed.
+- The package is now built with TypeScript 7. Its declaration files write the recursive `children` slot type one level deep instead of eleven, so TypeScript no longer checks the element type inside a `children` array. The compiler change touched no runtime source.
 - The `sigx` peer range is now `^1.1.0` (was `^1.0.0`). The package's declaration files name `SlotContent`, a type `sigx` exports since 1.1. The other core peers stay at `^1.0.0`.
 
 ### Fixed
@@ -128,7 +130,8 @@ Initial release of `@sigx/daisyui` from the dedicated [`signalxjs/daisyui`](http
 - `@sigx/reactivity`, `@sigx/runtime-core`, `@sigx/runtime-dom` and `sigx` are now consumed from npm (`^0.4.0`) instead of via workspace links.
 - Version aligned with the rest of the SignalX ecosystem (`0.4.x`).
 
-[Unreleased]: https://github.com/signalxjs/daisyui/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/signalxjs/daisyui/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/signalxjs/daisyui/releases/tag/v0.14.0
 [0.13.0]: https://github.com/signalxjs/daisyui/releases/tag/v0.13.0
 [0.12.1]: https://github.com/signalxjs/daisyui/releases/tag/v0.12.1
 [0.12.0]: https://github.com/signalxjs/daisyui/releases/tag/v0.12.0
