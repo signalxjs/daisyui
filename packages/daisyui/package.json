@@ -76,10 +76,10 @@
         "url": "https://github.com/signalxjs/daisyui/issues"
     },
     "peerDependencies": {
-        "sigx": "catalog:",
-        "@sigx/reactivity": "catalog:",
-        "@sigx/runtime-core": "catalog:",
-        "@sigx/runtime-dom": "catalog:",
+        "sigx": "^1.1.0",
+        "@sigx/reactivity": "^1.0.0",
+        "@sigx/runtime-core": "^1.0.0",
+        "@sigx/runtime-dom": "^1.0.0",
         "daisyui": ">=5.0.0",
         "tailwindcss": ">=4.0.0"
     },
