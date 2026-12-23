@@ -100,8 +100,8 @@ const Tr = component<TrProps>(({ props, slots }) => {
     const getClasses = () => {
         const classes: string[] = [];
         
-        if (props.hover) classes.push('hover');
-        if (props.active) classes.push('active');
+        if (props.hover) classes.push('hover:bg-base-300');
+        if (props.active) classes.push('bg-base-200');
         if (props.class) classes.push(props.class);
         
         return classes.join(' ');

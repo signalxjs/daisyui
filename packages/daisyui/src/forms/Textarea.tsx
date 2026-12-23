@@ -55,7 +55,6 @@ export const Textarea = component<TextareaProps>(({ props, emit }) => {
         if (props.size === "lg") classes.push("textarea-lg");
         if (props.size === "xl") classes.push("textarea-xl");
         
-        if (props.variant === "bordered") classes.push("textarea-bordered");
         if (props.variant === "ghost") classes.push("textarea-ghost");
         
         if (props.color) classes.push(textareaColorClasses[props.color]);

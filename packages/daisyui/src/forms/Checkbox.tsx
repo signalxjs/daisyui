@@ -67,7 +67,7 @@ export const Checkbox = component<CheckboxProps>(({ props, emit }) => {
             return (
                 <label class="flex items-center gap-2 cursor-pointer">
                     {inputEl}
-                    <span class="label-text">{props.label}</span>
+                    <span>{props.label}</span>
                 </label>
             );
         }

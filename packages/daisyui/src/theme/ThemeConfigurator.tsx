@@ -195,7 +195,7 @@ const _ThemeConfigurator = component<ThemeConfiguratorProps>(({ props, slots, em
                     {/* Preset selector */}
                     <div>
                         <select
-                            class="select select-bordered select-xs w-full"
+                            class="select select-xs w-full"
                             onChange={(e: Event) => {
                                 const key = (e.target as HTMLSelectElement).value;
                                 if (THEME_PRESETS[key]) {
@@ -257,7 +257,7 @@ const SidebarHeader = component<SidebarHeaderProps>(({ props, emit }) => {
                     {editing.value ? (
                         <input
                             type="text"
-                            class="input input-bordered input-xs flex-1 font-medium"
+                            class="input input-xs flex-1 font-medium"
                             value={config.name}
                             onInput={(e: Event) => onUpdate('name', (e.target as HTMLInputElement).value)}
                             onBlur={() => { editing.value = false; }}
@@ -282,7 +282,7 @@ const SidebarHeader = component<SidebarHeaderProps>(({ props, emit }) => {
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-base-content/60">Scheme</span>
                     <select
-                        class="select select-bordered select-xs flex-1"
+                        class="select select-xs flex-1"
                         value={config.colorScheme}
                         onChange={(e: Event) => onUpdate('colorScheme', (e.target as HTMLSelectElement).value)}
                     >
@@ -704,7 +704,7 @@ const CssModal = component<CssModalProps>(({ props, emit }) => {
                         <summary class="collapse-title text-xs font-medium py-2 min-h-0">Import JSON</summary>
                         <div class="collapse-content">
                             <textarea
-                                class="textarea textarea-bordered w-full text-xs font-mono theme-configurator-import"
+                                class="textarea w-full text-xs font-mono theme-configurator-import"
                                 rows={3}
                                 placeholder="Paste JSON theme config here..."
                             />
@@ -790,10 +790,10 @@ const DefaultPreview = component(() => {
                     <Card.Body>
                         <Card.Title>Form fields</Card.Title>
                         <div class="flex flex-col gap-2">
-                            <Input variant="bordered" placeholder="Email address" />
-                            <Input variant="bordered" color="primary" placeholder="Primary input" />
-                            <Select variant="bordered" options={sizeOptions} placeholder="Pick a size" />
-                            <Textarea variant="bordered" rows={2} placeholder="Your message..." />
+                            <Input placeholder="Email address" />
+                            <Input color="primary" placeholder="Primary input" />
+                            <Select options={sizeOptions} placeholder="Pick a size" />
+                            <Textarea rows={2} placeholder="Your message..." />
                             <span class="text-xs text-base-content/50">Inputs, selects &amp; textareas use --radius-field</span>
                         </div>
                     </Card.Body>

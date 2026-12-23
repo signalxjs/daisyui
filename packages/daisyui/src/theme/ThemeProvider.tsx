@@ -229,7 +229,7 @@ export const ThemeSelector = component<ThemeSelectorProps>(({ props }) => {
 
     return () => (
         <select 
-            class={`select select-bordered ${props.class ?? ''}`}
+            class={`select ${props.class ?? ''}`}
             onChange={handleChange}
             value={getCurrentTheme() ?? 'light'}
         >

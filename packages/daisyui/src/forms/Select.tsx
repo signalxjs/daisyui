@@ -70,7 +70,6 @@ export const Select = component<SelectProps>(({ props, slots, emit }) => {
             if (sizeClass) classes.push(sizeClass);
         }
         
-        if (props.variant === "bordered") classes.push("select-bordered");
         if (props.variant === "ghost") classes.push("select-ghost");
         
         if (props.color) classes.push(selectColorClasses[props.color]);

@@ -48,9 +48,9 @@ describe('Tooltip', () => {
     });
 
     // Color tests
-    it('applies tooltip-neutral class', () => {
+    it('gives the default colour for neutral', () => {
         const el = renderToDiv(<Tooltip tip="t" color="neutral">x</Tooltip>);
-        expect(el.querySelector('.tooltip')!.classList.contains('tooltip-neutral')).toBe(true);
+        expect(el.querySelector('.tooltip')!.className).toBe('tooltip');
     });
 
     it('applies tooltip-primary class', () => {

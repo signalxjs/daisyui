@@ -72,7 +72,7 @@ const _Hero = component<HeroProps>(({ props, slots }) => {
         return (
             <div class={className} style={style}>
                 {props.overlay && (
-                    <div class="hero-overlay bg-opacity-60">
+                    <div class="hero-overlay bg-neutral/60">
                         {slots.overlay?.()}
                     </div>
                 )}

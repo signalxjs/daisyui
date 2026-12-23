@@ -4,26 +4,30 @@ import { component, type Define } from 'sigx';
 // Mask Types
 // ============================================
 
-export type MaskShape = 
-    | 'squircle' 
-    | 'heart' 
-    | 'hexagon' 
-    | 'hexagon-2' 
-    | 'decagon' 
-    | 'pentagon' 
-    | 'diamond' 
-    | 'square' 
-    | 'circle' 
-    | 'parallelogram' 
-    | 'parallelogram-2' 
-    | 'parallelogram-3' 
-    | 'parallelogram-4' 
-    | 'star' 
-    | 'star-2' 
-    | 'triangle' 
-    | 'triangle-2' 
-    | 'triangle-3' 
-    | 'triangle-4';
+/**
+ * Shapes daisyUI 5 removed. They have no CSS, so the content stays uncut.
+ *
+ * @deprecated A square needs no mask: give the content the same width and
+ * height. For a parallelogram use a `clip-path` of your own.
+ */
+export type RemovedMaskShape = 'square' | 'parallelogram' | 'parallelogram-2' | 'parallelogram-3' | 'parallelogram-4';
+
+export type MaskShape =
+    | 'squircle'
+    | 'heart'
+    | 'hexagon'
+    | 'hexagon-2'
+    | 'decagon'
+    | 'pentagon'
+    | 'diamond'
+    | 'circle'
+    | 'star'
+    | 'star-2'
+    | 'triangle'
+    | 'triangle-2'
+    | 'triangle-3'
+    | 'triangle-4'
+    | RemovedMaskShape;
 
 export type MaskProps = 
     & Define.Prop<'shape', MaskShape>

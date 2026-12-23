@@ -34,7 +34,7 @@ describe('Checkbox', () => {
         const label = el.querySelector('label')!;
         expect(label).toBeTruthy();
         expect(label.querySelector('.checkbox')).toBeTruthy();
-        expect(label.querySelector('.label-text')!.textContent).toBe('Accept terms');
+        expect(label.querySelector('span')!.textContent).toBe('Accept terms');
     });
 
     // Size tests

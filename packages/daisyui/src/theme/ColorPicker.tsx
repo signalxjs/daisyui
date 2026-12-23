@@ -54,7 +54,7 @@ export const ColorPicker = component<ColorPickerProps>(({ props, emit }) => {
                                 emit('change', hexToOklch(val));
                             }
                         }}
-                        class="input input-bordered input-xs font-mono w-24"
+                        class="input input-xs font-mono w-24"
                         maxLength={7}
                     />
                 </div>

@@ -95,7 +95,7 @@ export type {
     ChatProps, ChatImageProps, ChatHeaderProps, ChatBubbleProps, ChatBubbleColor, ChatFooterProps,
     ArtboardProps, ArtboardSize,
     MockupBrowserProps, MockupCodeProps, CodeLine, MockupPhoneProps, MockupWindowProps,
-    CarouselProps, CarouselItemProps, CarouselItemData, MaskProps, MaskShape
+    CarouselProps, CarouselItemProps, CarouselItemData, MaskProps, MaskShape, RemovedMaskShape
 } from './layout';
 
 // Feedback Components

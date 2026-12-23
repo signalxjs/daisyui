@@ -125,7 +125,7 @@ describe('Table', () => {
         expect(container.querySelector('tr')).not.toBeNull();
     });
 
-    it('Table.Row hover prop emits hover class', () => {
+    it('Table.Row hover prop highlights the row under the pointer', () => {
         render(
             jsx(Table, {
                 children: jsx(Table.Body, {
@@ -134,10 +134,10 @@ describe('Table', () => {
             }),
             container,
         );
-        expect(container.querySelector('tr')!.classList.contains('hover')).toBe(true);
+        expect(container.querySelector('tr')!.classList.contains('hover:bg-base-300')).toBe(true);
     });
 
-    it('Table.Row active prop emits active class', () => {
+    it('Table.Row active prop highlights the row', () => {
         render(
             jsx(Table, {
                 children: jsx(Table.Body, {
@@ -146,7 +146,7 @@ describe('Table', () => {
             }),
             container,
         );
-        expect(container.querySelector('tr')!.classList.contains('active')).toBe(true);
+        expect(container.querySelector('tr')!.classList.contains('bg-base-200')).toBe(true);
     });
 
     it('Table.Th renders a <th>', () => {

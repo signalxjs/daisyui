@@ -45,7 +45,7 @@ export type {
     MockupWindowCompProps as MockupWindowProps 
 } from './Mockup';
 export type { CarouselProps, CarouselItemData, CarouselItemCompProps as CarouselItemProps } from './Carousel';
-export type { MaskProps, MaskShape } from './Mask';
+export type { MaskProps, MaskShape, RemovedMaskShape } from './Mask';
 
 // Backwards compatibility - also export individual compound sub-components as standalone
 // These allow users to import HeroContent directly if needed

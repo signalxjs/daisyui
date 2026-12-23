@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **BREAKING (types):** `gap` takes `all`, `x` and `y` only. Its type also allowed `top`, `right`, `bottom` and `left`, which never did anything. Remove them where TypeScript now complains. The type is exported as `FlexGap`.
 - The package adds about 2.7 kB (gzipped) to an app's stylesheet, because Tailwind now finds the classes named below.
 
+### Deprecated
+
+- `Artboard`, and the `Mask` shapes `square`, `parallelogram`, `parallelogram-2`, `parallelogram-3` and `parallelogram-4`: daisyUI 5 removed their classes, so they have no styling. Use `Mockup.Phone` or a box with a `width` and `height` instead of `Artboard`, and equal width and height or your own `clip-path` instead of the shapes. They go away in a later release.
+
 ### Fixed
 
 - **Size and spacing props apply in every app.** Most values of `width`, `height`, `minWidth`, `minHeight`, `maxWidth`, `maxHeight`, `padding`, `margin` and `gap` put a class on the element that had no CSS, because Tailwind never found its name: `width="80"`, `margin="4"` and `padding={{ top: "2" }}`, for example, did nothing. **Look over your layouts after the update:** a value that had no effect until now takes effect, and that can move or resize things.
@@ -27,6 +31,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `maxWidth="auto"` and `maxHeight="auto"` mean no limit. They gave a class Tailwind doesn't have.
 - `minHeight` on `Hero` works for every CSS value (`minHeight="80vh"`).
 - The colours of `Textarea`, `RadialProgress`, `Mockup.Code` lines, the `Avatar` ring and the `Chat.Image` placeholder, and the shapes of `Mask`, had the same fault: some worked only when the app used the same class elsewhere.
+- **Props that gave daisyUI 4 classes work with daisyUI 5.**
+  - `Card`: `variant="compact"` and `bordered` do something again. So do `variant="bordered"`, `variant="image-full"` and `shadow="xl"`, which never did.
+  - `Table.Row`: `hover` and `active` highlight the row.
+  - `Mockup.Phone` has its camera and its rounded display. Its content used to float in the middle of a black phone.
+  - `Hero`: the `overlay` has the 60% it was meant to have; it was 50%.
+- Classes without any CSS are gone from the markup: `input-bordered`, `select-bordered`, `textarea-bordered`, `label-text` and `tooltip-neutral`. Nothing looks different, unless your own CSS or tests select them. `variant="bordered"` is still accepted; a border is the default.
+
 
 ## [0.14.0] - 2026-12-23
 
