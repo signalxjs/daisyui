@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The package is now built with TypeScript 7. Its declaration files write the recursive `children` slot type one level deep instead of eleven, so TypeScript no longer checks the element type inside a `children` array. No runtime source changed.
 - The `sigx` peer range is now `^1.1.0` (was `^1.0.0`). The package's declaration files name `SlotContent`, a type `sigx` exports since 1.1. The other core peers stay at `^1.0.0`.
 
+### Fixed
+
+- **`Range` writes a number to its `model`.** The model is typed `number`, but dragging wrote a string (`"70"`); only the `change` event gave a number. `onUpdate:modelValue` and the caller's `modelModifiers`, which `Range` ignored, now apply too. Code that converts the value itself with `Number(...)` keeps working. Code that calls a string method on it breaks.
+
 ## [0.13.0] - 2026-09-18
 
 ### Changed

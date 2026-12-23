@@ -46,6 +46,15 @@ const rangeColorClasses: Record<RangeColor, string> = {
  * ```
  */
 export const Range = component<RangeProps>(({ props, emit }) => {
+    // Not `model={props.model}` on the input: a native range hands its value over
+    // as a string, and written there it skips the model's own handler. Written
+    // here it is a number, and `onUpdate:modelValue` and modifiers see it.
+    const handleInput = (e: Event) => {
+        const value = parseFloat((e.target as HTMLInputElement).value);
+        if (props.model) props.model.value = value;
+        emit("change", value);
+    };
+
     return () => {
         const sizeClass = rangeSizeClasses[props.size ?? "md"];
         const colorClass = props.color ? rangeColorClasses[props.color] : "";
@@ -59,8 +68,9 @@ export const Range = component<RangeProps>(({ props, emit }) => {
                 max={props.max ?? 100}
                 step={props.step ?? 1}
                 disabled={props.disabled}
-                model={props.model}
-                onInput={(e: Event) => emit("change", parseFloat((e.target as HTMLInputElement).value))}
+                // After min, max and step: the browser clamps the value to them.
+                value={props.model ? props.model.value ?? "" : undefined}
+                onInput={handleInput}
             />
         );
     };
