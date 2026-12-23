@@ -22,7 +22,7 @@ export { Mask } from './Mask';
 export type { ContainerProps, ContainerSize } from './Container';
 export type { CardProps, CardVariant, CardBodyProps, CardTitleProps, CardActionsProps, CardImageProps } from './Card';
 export type { StackProps, StackDirection } from './Stack';
-export type { FlexProps, RowProps, ColProps, FlexSpacing, FlexAlign, FlexJustify } from './Flex';
+export type { FlexProps, RowProps, ColProps, FlexSpacing, FlexGap, FlexAlign, FlexJustify } from './Flex';
 export type { DividerProps } from './Divider';
 export type { HeroProps, HeroContentCompProps as HeroContentProps } from './Hero';
 export type { FooterProps } from './Footer';

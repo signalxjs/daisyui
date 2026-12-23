@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Width and height props take two more steps: `52` (13rem) and `60` (15rem).
+
+### Changed
+
+- **BREAKING (types):** `gap` takes `all`, `x` and `y` only. Its type also allowed `top`, `right`, `bottom` and `left`, which never did anything. Remove them where TypeScript now complains. The type is exported as `FlexGap`.
+- The package adds about 2.7 kB (gzipped) to an app's stylesheet, because Tailwind now finds the classes named below.
+
+### Fixed
+
+- **Size and spacing props apply in every app.** Most values of `width`, `height`, `minWidth`, `minHeight`, `maxWidth`, `maxHeight`, `padding`, `margin` and `gap` put a class on the element that had no CSS, because Tailwind never found its name: `width="80"`, `margin="4"` and `padding={{ top: "2" }}`, for example, did nothing. **Look over your layouts after the update:** a value that had no effect until now takes effect, and that can move or resize things.
+- `gap={{ x: "4", y: "2" }}` works. It gave classes that don't exist (`gapx-4`).
+- `maxWidth="auto"` and `maxHeight="auto"` mean no limit. They gave a class Tailwind doesn't have.
+- `minHeight` on `Hero` works for every CSS value (`minHeight="80vh"`).
+- The colours of `Textarea`, `RadialProgress`, `Mockup.Code` lines, the `Avatar` ring and the `Chat.Image` placeholder, and the shapes of `Mask`, had the same fault: some worked only when the app used the same class elsewhere.
+
 ## [0.14.0] - 2026-12-23
 
 ### Changed

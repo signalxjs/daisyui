@@ -1,5 +1,5 @@
 import { component, compound, type Define } from 'sigx';
-import { resolveBoxStyle, type BoxStyleProps } from '../shared/styles';
+import { resolveBoxStyle, resolveSize, type SizeValue, type BoxStyleProps } from '../shared/styles';
 
 // ============================================
 // Hero Types
@@ -39,8 +39,10 @@ export type HeroContentProps =
 const _Hero = component<HeroProps>(({ props, slots }) => {
     const getClassesAndStyle = () => {
         const classes = ['hero'];
-        if (props.minHeight) classes.push(`min-h-[${props.minHeight}]`);
-        else classes.push('min-h-96');
+        // Any CSS value is allowed here, so it can't be a class Tailwind knows
+        // of: resolveSize makes it an inline style.
+        const minHeight = resolveSize((props.minHeight || '96') as SizeValue, 'min-h');
+        if (minHeight.class) classes.push(minHeight.class);
 
         // Pass box props explicitly — Hero's own string `minHeight` is unrelated
         // to resolveBoxStyle's size inputs and handled above.
@@ -56,6 +58,7 @@ const _Hero = component<HeroProps>(({ props, slots }) => {
         if (box.className) classes.push(box.className);
 
         const style: Record<string, string> = { ...(box.style ?? {}) };
+        if (minHeight.style) style[minHeight.style.property] = minHeight.style.value;
         if (props.bgImage) style.backgroundImage = `url(${props.bgImage})`;
 
         return {

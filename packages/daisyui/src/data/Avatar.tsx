@@ -36,6 +36,17 @@ const avatarShapeClasses: Record<AvatarShape, string> = {
     heart: 'mask mask-heart',
 };
 
+const avatarRingClasses: Record<NonNullable<AvatarProps['ringColor']>, string> = {
+    primary: 'ring-primary',
+    secondary: 'ring-secondary',
+    accent: 'ring-accent',
+    neutral: 'ring-neutral',
+    info: 'ring-info',
+    success: 'ring-success',
+    warning: 'ring-warning',
+    error: 'ring-error',
+};
+
 /**
  * Avatar component with DaisyUI styling.
  *
@@ -65,7 +76,7 @@ const _Avatar = component<AvatarProps>(({ props }) => {
 
         if (props.ring) {
             const color = props.ringColor ?? 'primary';
-            classes.push(`ring-${color}`, 'ring-offset-base-100', 'ring', 'ring-offset-2');
+            classes.push(avatarRingClasses[color], 'ring-offset-base-100', 'ring', 'ring-offset-2');
         }
 
         return classes.join(' ');
