@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-23
+
 ### Added
 
 - Width and height props take two more steps: `52` (13rem) and `60` (15rem).
@@ -37,7 +39,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `Mockup.Phone` has its camera and its rounded display. Its content used to float in the middle of a black phone.
   - `Hero`: the `overlay` has the 60% it was meant to have; it was 50%.
 - Classes without any CSS are gone from the markup: `input-bordered`, `select-bordered`, `textarea-bordered`, `label-text` and `tooltip-neutral`. Nothing looks different, unless your own CSS or tests select them. `variant="bordered"` is still accepted; a border is the default.
-
 
 ## [0.14.0] - 2026-12-23
 
