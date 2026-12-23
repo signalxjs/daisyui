@@ -4,8 +4,8 @@ import { component, type Define } from 'sigx';
 // Range Component
 // ============================================
 
-export type RangeSize = "xs" | "sm" | "md" | "lg";
-export type RangeColor = "primary" | "secondary" | "accent" | "info" | "success" | "warning" | "error";
+export type RangeSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type RangeColor = "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 export type RangeProps =
     & Define.Model<number>
@@ -23,13 +23,15 @@ const rangeSizeClasses: Record<RangeSize, string> = {
     xs: "range-xs",
     sm: "range-sm",
     md: "",
-    lg: "range-lg"
+    lg: "range-lg",
+    xl: "range-xl"
 };
 
 const rangeColorClasses: Record<RangeColor, string> = {
     primary: "range-primary",
     secondary: "range-secondary",
     accent: "range-accent",
+    neutral: "range-neutral",
     info: "range-info",
     success: "range-success",
     warning: "range-warning",

@@ -4,20 +4,22 @@ import { component, compound, defineProvide, defineInjectable, type Define } fro
 // Radio Component Types
 // ============================================
 
-export type RadioSize = "xs" | "sm" | "md" | "lg";
-export type RadioColor = "primary" | "secondary" | "accent" | "info" | "success" | "warning" | "error";
+export type RadioSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type RadioColor = "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 const radioSizeClasses: Record<RadioSize, string> = {
     xs: "radio-xs",
     sm: "radio-sm",
     md: "",
-    lg: "radio-lg"
+    lg: "radio-lg",
+    xl: "radio-xl"
 };
 
 const radioColorClasses: Record<RadioColor, string> = {
     primary: "radio-primary",
     secondary: "radio-secondary",
     accent: "radio-accent",
+    neutral: "radio-neutral",
     info: "radio-info",
     success: "radio-success",
     warning: "radio-warning",

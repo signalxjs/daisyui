@@ -24,7 +24,7 @@ export type ChatHeaderProps =
     & Define.Prop<'class', string, false>
     & Define.Slot<'default'>;
 
-export type ChatBubbleColor = 'primary' | 'secondary' | 'accent' | 'info' | 'success' | 'warning' | 'error';
+export type ChatBubbleColor = 'primary' | 'secondary' | 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
 export type ChatBubbleProps = 
     & Define.Prop<'color', ChatBubbleColor, false>
@@ -39,6 +39,7 @@ const chatBubbleColorClasses: Record<ChatBubbleColor, string> = {
     primary: 'chat-bubble-primary',
     secondary: 'chat-bubble-secondary',
     accent: 'chat-bubble-accent',
+    neutral: 'chat-bubble-neutral',
     info: 'chat-bubble-info',
     success: 'chat-bubble-success',
     warning: 'chat-bubble-warning',

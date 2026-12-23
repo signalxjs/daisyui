@@ -85,7 +85,7 @@ const alignClasses: Record<TextAlign, string> = {
 // Text Element
 // ============================================================================
 
-export type TextElement = 'span' | 'p' | 'div' | 'label' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+export type TextElement = 'span' | 'strong' | 'em' | 'small' | 'p' | 'div' | 'label' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 // ============================================================================
 // Text Props
@@ -127,6 +127,7 @@ export type TextProps =
  * // As different elements
  * <Text as="h1" size="3xl" weight="bold">Heading</Text>
  * <Text as="p" margin={{ bottom: "4" }}>Paragraph with margin</Text>
+ * <Text as="strong">Emphasis a screen reader knows too</Text>
  * ```
  */
 export const Text = component<TextProps>(({ props, slots }) => {

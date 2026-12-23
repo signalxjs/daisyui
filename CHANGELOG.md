@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Width and height props take two more steps: `52` (13rem) and `60` (15rem).
+- `Input` takes the types `tel`, `date`, `time`, `datetime-local`, `month` and `week`. The type of the prop is exported as `InputType`.
+- `Text` takes `as="strong"`, `as="em"` and `as="small"`, for emphasis that screen readers know too.
+- Size `xl` for `Input`, `Select`, `Textarea`, `Radio`, `Toggle`, `Range` and `Menu`.
+- Colour `neutral` for `Input`, `Select`, `Textarea`, `Radio`, `Toggle`, `Range` and `Chat.Bubble`.
+- `Textarea` takes `readOnly` and `maxLength`.
 
 ### Changed
 

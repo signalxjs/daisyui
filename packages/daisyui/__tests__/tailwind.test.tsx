@@ -7,8 +7,10 @@ import { compile } from '@tailwindcss/node';
 import { Scanner } from '@tailwindcss/oxide';
 import { render } from 'sigx';
 import {
-    Avatar, Chat, Col, Flex, Hero, Mask, Mockup, RadialProgress, Row, Text, Textarea,
-    type AvatarProps, type CodeLine, type InputColor, type MaskShape, type RadialProgressColor
+    Avatar, Chat, Checkbox, Col, Flex, Hero, Input, Mask, Menu, Mockup, RadialProgress, Radio, Range, Row, Select, Text, Textarea, Toggle,
+    type AvatarProps, type ChatBubbleColor, type CheckboxColor, type CodeLine, type InputColor, type InputSize,
+    type MaskShape, type MenuSize, type RadialProgressColor, type RadioColor, type RadioSize, type RangeColor,
+    type RangeSize, type ToggleColor, type ToggleSize
 } from '../src';
 import {
     resolveBackground, resolveBoxStyle, resolveGap, resolveRadius, resolveSize, resolveSpacing,
@@ -109,10 +111,14 @@ describe('every class a prop gives has CSS in the app', () => {
     });
 
     it('colours', () => {
-        const colors = all<RadialProgressColor & NonNullable<AvatarProps['ringColor']>>({
+        // A union, so a colour that one of these components lacks is a type error
+        const colors = all<
+            | RadialProgressColor | NonNullable<AvatarProps['ringColor']>
+            | InputColor | RadioColor | ToggleColor | RangeColor | CheckboxColor | ChatBubbleColor
+        >({
             primary: true, secondary: true, accent: true, neutral: true, info: true, success: true, warning: true, error: true,
         });
-        const inputColors = all<InputColor & NonNullable<CodeLine['color']>>({
+        const codeColors = all<NonNullable<CodeLine['color']>>({
             primary: true, secondary: true, accent: true, info: true, success: true, warning: true, error: true,
         });
         const classes = [
@@ -120,13 +126,40 @@ describe('every class a prop gives has CSS in the app', () => {
                 <RadialProgress value={1} color={color} />
                 <Avatar placeholder="A" ring ringColor={color} />
                 <Chat.Image placeholder="A" bgColor={color} />
-            </>)),
-            ...inputColors.flatMap(color => classesOf(<>
+                <Chat.Bubble color={color} />
+                <Checkbox color={color} />
+                <Input color={color} />
+                <Select color={color} />
                 <Textarea color={color} />
-                <Mockup.Code lines={[{ text: 'a', color }]} />
+                <Radio.Standalone name="r" color={color} value="a" />
+                <Toggle color={color} />
+                <Range color={color} />
             </>)),
+            ...codeColors.flatMap(color => classesOf(<Mockup.Code lines={[{ text: 'a', color }]} />)),
         ];
-        expect(classes).toEqual(expect.arrayContaining(['text-neutral', 'ring-info', 'bg-error', 'textarea-accent', 'text-warning']));
+        expect(classes).toEqual(expect.arrayContaining([
+            'text-neutral', 'ring-info', 'bg-error', 'text-warning', 'chat-bubble-neutral', 'input-neutral',
+            'select-neutral', 'textarea-neutral', 'radio-neutral', 'toggle-neutral', 'range-neutral',
+        ]));
+        expect(withoutRule(classes)).toEqual([]);
+    });
+
+    it('sizes of form fields and menus', () => {
+        const sizes = all<InputSize | RadioSize | ToggleSize | RangeSize | MenuSize>({
+            xs: true, sm: true, md: true, lg: true, xl: true,
+        });
+        const classes = sizes.flatMap(size => classesOf(<>
+            <Input size={size} />
+            <Select size={size} />
+            <Textarea size={size} />
+            <Radio.Standalone name="r" size={size} value="a" />
+            <Toggle size={size} />
+            <Range size={size} />
+            <Menu size={size} />
+        </>));
+        expect(classes).toEqual(expect.arrayContaining([
+            'input-xl', 'select-xl', 'textarea-xl', 'radio-xl', 'toggle-xl', 'range-xl', 'menu-xl',
+        ]));
         expect(withoutRule(classes)).toEqual([]);
     });
 
