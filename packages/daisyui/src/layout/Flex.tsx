@@ -1,13 +1,14 @@
 import { component, type Define } from 'sigx';
 import {
     Spacing,
+    Gap,
     RadiusValue,
     BackgroundColor,
     SizeValue,
     FlexAlign,
     FlexJustify,
     FlexDirection,
-    resolveSpacing,
+    resolveGap,
     resolveBoxStyle,
     alignClasses,
     justifyClasses,
@@ -15,11 +16,11 @@ import {
 } from '../shared/styles';
 
 // Re-export types for convenience
-export type { Spacing as FlexSpacing, FlexAlign, FlexJustify };
+export type { Spacing as FlexSpacing, Gap as FlexGap, FlexAlign, FlexJustify };
 
 export type FlexProps = 
     & Define.Prop<'direction', FlexDirection, false>
-    & Define.Prop<'gap', Spacing, false>
+    & Define.Prop<'gap', Gap, false>
     & Define.Prop<'align', FlexAlign, false>
     & Define.Prop<'justify', FlexJustify, false>
     & Define.Prop<'wrap', boolean, false>
@@ -68,7 +69,7 @@ export const Flex = component<FlexProps>(({ props, slots }) => {
         classes.push(directionClasses[props.direction ?? 'row']);
 
         // Gap
-        classes.push(...resolveSpacing(props.gap, 'gap'));
+        classes.push(...resolveGap(props.gap));
 
         // Alignment
         if (props.align) {

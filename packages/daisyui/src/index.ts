@@ -88,7 +88,7 @@ export type {
     ContainerProps, ContainerSize,
     CardProps, CardVariant, CardBodyProps, CardTitleProps, CardActionsProps, CardImageProps,
     StackProps, StackDirection,
-    FlexProps, RowProps, ColProps, FlexSpacing, FlexAlign, FlexJustify,
+    FlexProps, RowProps, ColProps, FlexSpacing, FlexGap, FlexAlign, FlexJustify,
     DividerProps,
     HeroProps, HeroContentProps, FooterProps, JoinProps, JoinItemProps,
     LinkProps, LinkColor,

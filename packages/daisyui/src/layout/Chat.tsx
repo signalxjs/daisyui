@@ -45,6 +45,17 @@ const chatBubbleColorClasses: Record<ChatBubbleColor, string> = {
     error: 'chat-bubble-error'
 };
 
+const chatImageColorClasses: Record<string, string | undefined> = {
+    primary: 'bg-primary text-primary-content',
+    secondary: 'bg-secondary text-secondary-content',
+    accent: 'bg-accent text-accent-content',
+    neutral: 'bg-neutral text-neutral-content',
+    info: 'bg-info text-info-content',
+    success: 'bg-success text-success-content',
+    warning: 'bg-warning text-warning-content',
+    error: 'bg-error text-error-content',
+};
+
 // ============================================
 // Chat Component
 // ============================================
@@ -104,9 +115,12 @@ const ChatImage = component<ChatImageProps>(({ props, slots }) => {
     return () => {
         if (props.placeholder) {
             const color = props.bgColor ?? 'primary';
+            // For a colour that isn't daisyUI's own, the app has to have the
+            // two classes in its CSS.
+            const colorClasses = chatImageColorClasses[color] ?? `bg-${color} text-${color}-content`;
             return (
                 <div class={getClasses()}>
-                    <div class={`w-10 rounded-full bg-${color} flex items-center justify-center text-${color}-content font-bold`}>
+                    <div class={`w-10 rounded-full flex items-center justify-center font-bold ${colorClasses}`}>
                         {props.placeholder}
                     </div>
                 </div>

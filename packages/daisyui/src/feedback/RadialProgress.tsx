@@ -14,6 +14,17 @@ export type RadialProgressProps =
     & Define.Prop<'class', string, false>
     & Define.Slot<'default'>;
 
+const radialProgressColorClasses: Record<RadialProgressColor, string> = {
+    primary: 'text-primary',
+    secondary: 'text-secondary',
+    accent: 'text-accent',
+    neutral: 'text-neutral',
+    info: 'text-info',
+    success: 'text-success',
+    warning: 'text-warning',
+    error: 'text-error',
+};
+
 // ============================================
 // RadialProgress Component
 // ============================================
@@ -26,7 +37,7 @@ export type RadialProgressProps =
 export const RadialProgress = component<RadialProgressProps>(({ props, slots }) => {
     const getClasses = () => {
         const classes = ['radial-progress'];
-        if (props.color) classes.push(`text-${props.color}`);
+        if (props.color) classes.push(radialProgressColorClasses[props.color]);
         if (props.class) classes.push(props.class);
         return classes.join(' ');
     };

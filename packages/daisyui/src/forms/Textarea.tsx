@@ -19,6 +19,16 @@ export type TextareaProps =
     & Define.Event<"input", InputEvent>
     & Define.Event<"change", Event>;
 
+const textareaColorClasses: Record<InputColor, string> = {
+    primary: 'textarea-primary',
+    secondary: 'textarea-secondary',
+    accent: 'textarea-accent',
+    info: 'textarea-info',
+    success: 'textarea-success',
+    warning: 'textarea-warning',
+    error: 'textarea-error',
+};
+
 /**
  * Textarea component with DaisyUI styling.
  * 
@@ -44,7 +54,7 @@ export const Textarea = component<TextareaProps>(({ props, emit }) => {
         if (props.variant === "bordered") classes.push("textarea-bordered");
         if (props.variant === "ghost") classes.push("textarea-ghost");
         
-        if (props.color) classes.push(`textarea-${props.color}`);
+        if (props.color) classes.push(textareaColorClasses[props.color]);
         if (props.class) classes.push(props.class);
         
         return classes.join(" ");

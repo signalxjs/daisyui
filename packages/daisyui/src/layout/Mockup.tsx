@@ -36,6 +36,25 @@ export type MockupWindowProps =
     & Define.Prop<'class', string, false>
     & Define.Slot<'default'>;
 
+const artboardSizeClasses: Record<ArtboardSize, string> = {
+    1: 'phone-1',
+    2: 'phone-2',
+    3: 'phone-3',
+    4: 'phone-4',
+    5: 'phone-5',
+    6: 'phone-6',
+};
+
+const codeLineColorClasses: Record<NonNullable<CodeLine['color']>, string> = {
+    primary: 'text-primary',
+    secondary: 'text-secondary',
+    accent: 'text-accent',
+    info: 'text-info',
+    success: 'text-success',
+    warning: 'text-warning',
+    error: 'text-error',
+};
+
 // ============================================
 // Artboard Component (Phone Mockup Sizes)
 // ============================================
@@ -58,7 +77,7 @@ export type MockupWindowProps =
 export const Artboard = component<ArtboardProps>(({ props, slots }) => {
     const getClasses = () => {
         const classes = ['artboard', 'artboard-demo'];
-        if (props.size) classes.push(`phone-${props.size}`);
+        if (props.size) classes.push(artboardSizeClasses[props.size]);
         else classes.push('phone-1');
         if (props.horizontal) classes.push('horizontal');
         if (props.class) classes.push(props.class);
@@ -114,7 +133,7 @@ const MockupCode = component<MockupCodeProps>(({ props, slots }) => {
         <div class={getClasses()}>
             {slots.default?.() ?? props.lines?.map(line => (
                 <pre data-prefix={line.prefix ?? ''}>
-                    <code class={line.color ? `text-${line.color}` : ''}>
+                    <code class={line.color ? codeLineColorClasses[line.color] : ''}>
                         {line.text}
                     </code>
                 </pre>
