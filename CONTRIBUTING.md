@@ -21,7 +21,7 @@ pnpm build
 | Script | What it does |
 | --- | --- |
 | `pnpm build` | Builds `@sigx/daisyui` (vite library build + `.d.ts` emit). |
-| `pnpm typecheck` | Runs `tsgo --noEmit` across sources and tests. |
+| `pnpm typecheck` | Runs `tsc --noEmit` across sources and tests. |
 | `pnpm lint` | Runs `oxlint` on `packages/daisyui/src`. |
 | `pnpm test` | Runs `vitest run`. |
 | `pnpm verify:pack` | Packs `@sigx/daisyui` and inspects what would ship to npm. |
