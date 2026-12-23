@@ -9,11 +9,12 @@ onlyBuiltDependencies:
 # state in module-local variables, so two physical copies of core silently
 # split its singletons and break reactivity; the single-minor range forces pnpm
 # to hoist ONE copy. Bump this one block to move the whole repo to a new core
-# minor. Consumed via `"catalog:"` in package.json (peerDeps + devDeps);
-# `pnpm pack` rewrites `catalog:` to the concrete range in the published manifest.
+# minor. Consumed via `"catalog:"` in package.json's devDeps. The published peer
+# ranges are written out there: `^1.0.0`, and `^1.1.0` for `sigx`, whose
+# `SlotContent` type the built declarations name.
 catalog:
-  "@sigx/reactivity": ^1.0.0
-  "@sigx/runtime-core": ^1.0.0
-  "@sigx/runtime-dom": ^1.0.0
-  "@sigx/vite": ^1.0.0
-  sigx: ^1.0.0
+  "@sigx/reactivity": ^1.1.0
+  "@sigx/runtime-core": ^1.1.0
+  "@sigx/runtime-dom": ^1.1.0
+  "@sigx/vite": ^1.1.0
+  sigx: ^1.1.0
