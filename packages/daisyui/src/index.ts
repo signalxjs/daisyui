@@ -67,7 +67,7 @@ export type { ButtonProps, ButtonVariant, ButtonSize, ButtonGroupProps } from '.
 // Form Components
 export { Input, Textarea, Select, FormField, Toggle, Checkbox, Radio, Range, Fieldset, Label } from './forms';
 export type {
-    InputProps, InputSize, InputVariant, InputColor,
+    InputProps, InputType, InputSize, InputVariant, InputColor,
     TextareaProps, SelectProps, SelectOption, FormFieldProps,
     ToggleProps, ToggleSize, ToggleColor,
     CheckboxProps, CheckboxSize, CheckboxColor,

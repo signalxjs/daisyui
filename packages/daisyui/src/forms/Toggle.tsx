@@ -4,8 +4,8 @@ import { component, type Define } from 'sigx';
 // Toggle Component
 // ============================================
 
-export type ToggleSize = "xs" | "sm" | "md" | "lg";
-export type ToggleColor = "primary" | "secondary" | "accent" | "info" | "success" | "warning" | "error";
+export type ToggleSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type ToggleColor = "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 export type ToggleProps =
     & Define.Model<boolean>
@@ -21,13 +21,15 @@ const toggleSizeClasses: Record<ToggleSize, string> = {
     xs: "toggle-xs",
     sm: "toggle-sm",
     md: "",
-    lg: "toggle-lg"
+    lg: "toggle-lg",
+    xl: "toggle-xl"
 };
 
 const toggleColorClasses: Record<ToggleColor, string> = {
     primary: "toggle-primary",
     secondary: "toggle-secondary",
     accent: "toggle-accent",
+    neutral: "toggle-neutral",
     info: "toggle-info",
     success: "toggle-success",
     warning: "toggle-warning",

@@ -1,6 +1,6 @@
 // Input
 export { Input } from "./Input";
-export type { InputProps, InputSize, InputVariant, InputColor } from "./Input";
+export type { InputProps, InputType, InputSize, InputVariant, InputColor } from "./Input";
 
 // Textarea
 export { Textarea } from "./Textarea";

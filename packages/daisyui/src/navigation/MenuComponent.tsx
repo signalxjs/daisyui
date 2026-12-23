@@ -7,13 +7,14 @@ import {
     type SizeValue,
 } from '../shared/styles';
 
-export type MenuSize = 'xs' | 'sm' | 'md' | 'lg';
+export type MenuSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 const menuSizeClasses: Record<MenuSize, string> = {
     xs: 'menu-xs',
     sm: 'menu-sm',
     md: '',
-    lg: 'menu-lg'
+    lg: 'menu-lg',
+    xl: 'menu-xl',
 };
 
 export type MenuProps =

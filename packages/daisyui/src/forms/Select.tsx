@@ -28,13 +28,15 @@ const selectSizeClasses: Record<InputSize, string> = {
     xs: "select-xs",
     sm: "select-sm",
     md: "",
-    lg: "select-lg"
+    lg: "select-lg",
+    xl: "select-xl"
 };
 
 const selectColorClasses: Record<InputColor, string> = {
     primary: "select-primary",
     secondary: "select-secondary",
     accent: "select-accent",
+    neutral: "select-neutral",
     info: "select-info",
     success: "select-success",
     warning: "select-warning",

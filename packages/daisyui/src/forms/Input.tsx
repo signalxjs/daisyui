@@ -4,17 +4,21 @@ import { component, type Define } from 'sigx';
 // Input Component
 // ============================================
 
-export type InputSize = "xs" | "sm" | "md" | "lg";
+export type InputSize = "xs" | "sm" | "md" | "lg" | "xl";
 export type InputVariant = "bordered" | "ghost";
-export type InputColor = "primary" | "secondary" | "accent" | "info" | "success" | "warning" | "error";
+export type InputColor = "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
-// Support both model binding and manual value+onInput
-// Using string | number to support both text inputs and number inputs
+export type InputType =
+    | "text" | "password" | "email" | "number" | "search" | "url" | "tel"
+    | "date" | "time" | "datetime-local" | "month" | "week";
+
+// The value goes through `model`; there is no `value` prop, also not for a
+// read-only input. It is string | number for text inputs and number inputs.
 export type InputProps =
     & Define.Model<string | number>
     & Define.Prop<"name", string, false>
     & Define.Prop<"placeholder", string, false>
-    & Define.Prop<"type", "text" | "password" | "email" | "number" | "search" | "url", false>
+    & Define.Prop<"type", InputType, false>
     & Define.Prop<"size", InputSize, false>
     & Define.Prop<"variant", InputVariant, false>
     & Define.Prop<"color", InputColor, false>
@@ -32,13 +36,15 @@ const inputSizeClasses: Record<InputSize, string> = {
     xs: "input-xs",
     sm: "input-sm",
     md: "",
-    lg: "input-lg"
+    lg: "input-lg",
+    xl: "input-xl"
 };
 
 const inputColorClasses: Record<InputColor, string> = {
     primary: "input-primary",
     secondary: "input-secondary",
     accent: "input-accent",
+    neutral: "input-neutral",
     info: "input-info",
     success: "input-success",
     warning: "input-warning",
